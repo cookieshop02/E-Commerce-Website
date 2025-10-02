@@ -1,0 +1,34 @@
+/* Welcome Page */
+.home-bg {
+    background-image: url('/static/images/welcome_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+/* Buy Page */
+.buy-bg {
+    background-color: #ffe6e6;  /* light pink */
+    min-height: 100vh;
+}
+
+/* Rent Page */
+.rent-bg {
+    background-color: #e6f2ff;  /* light blue */
+    min-height: 100vh;
+}
+
+/* Profile Page */
+.profile-bg {
+    background-image: url('/static/images/profile_bg.jpg');
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+}
+
+/* Profile Section Overlay */
+.profile-section {
+    background-color: rgba(255, 255, 153, 0.7); /* light yellow, cheesy */
+    padding: 20px;
+    border-radius: 10px;
+}

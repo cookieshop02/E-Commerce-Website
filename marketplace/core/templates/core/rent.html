@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Products to Rent</h2>
+<div class="row">
+    {% for product in products %}
+    <div id="product-{{ product.id }}" class="col-md-4">
+        <div class="card mb-3 shadow">
+            {% if product.images.all %}
+            <img src="{{ product.images.all.0.image.url }}" class="card-img-top" alt="{{ product.name }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ product.description }}</p>
+                <p><strong>Category:</strong> {{ product.category }}</p>
+                {% if product.price_rent %}
+                <p><strong>Rent Price:</strong> ₹{{ product.price_rent }}</p>
+                {% endif %}
+                <p><strong>Contact:</strong> {{ product.contact_number|default:"Not provided" }}</p>
+
+                <div class="d-flex justify-content-between mt-2">
+                    <!-- Delete button (only owner) -->
+                    {% if product.owner == request.user %}
+                    <form action="{% url 'delete_product' product.id %}" method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                    {% endif %}
+
+                    <!-- Save button (only for others) -->
+                    {% if product.owner != request.user %}
+                    <form action="{% url 'save_product' product.id %}" method="POST" class="me-1">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-success">Save</button>
+                    </form>
+                    {% endif %}
+
+                    <!-- Add to Cart button (only for others) -->
+                    {% if product.owner != request.user and product.price_rent %}
+                    <a href="{% url 'add_to_cart' product.id %}?type=rent" class="btn btn-sm btn-warning w-50">Rent</a>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No products available for rent.</p>
+    {% endfor %}
+</div>
+{% endblock %}

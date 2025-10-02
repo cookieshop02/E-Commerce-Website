@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>My Orders</h2>
+    {% for order in orders %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>Order ID: {{ order.id }}</h5>
+            <p><strong>Status:</strong> {{ order.status }}</p>
+            <p><strong>Total Amount:</strong> ${{ order.total_amount }}</p>
+            <p><strong>Products:</strong></p>
+            <div class="row">
+                {% for item in order.items.all %}
+                <div class="col-md-3 text-center mb-3">
+                    <!-- Clickable product image -->
+                    <a href="{% if item.is_rent %}{% url 'rent_product_detail' item.product.id %}{% else %}{% url 'buy_product_detail' item.product.id %}{% endif %}">
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="img-fluid rounded" style="height:150px; object-fit:cover;">
+                    </a>
+                    <p class="mt-2">{{ item.product.name }}</p>
+                    <p>${{ item.price }} x {{ item.quantity }}</p>
+                    <p>{% if item.is_rent %}Rent{% else %}Buy{% endif %}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>You have not placed any orders yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

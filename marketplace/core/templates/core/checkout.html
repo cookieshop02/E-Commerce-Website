@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4 text-center">
+    <h2>Checkout</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{% if item.is_rent %}Rent{% else %}Buy{% endif %}</td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{% if item.is_rent %}{{ item.product.price_rent }}{% else %}{{ item.product.price_buy }}{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h4>Total: ₹{{ total }}</h4>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success btn-lg">Pay Now (Mock)</button>
+    </form>
+</div>
+{% endblock %}
